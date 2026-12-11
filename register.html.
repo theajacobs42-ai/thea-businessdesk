@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for Thea BusinessDesk.">
+  <meta name="theme-color" content="#171717">
+  <title>Register | Thea BusinessDesk</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      background: #F0E3D2;
+      color: #292521;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 25px;
+      font-weight: bold;
+      color: #171717;
+      margin-bottom: 8px;
+    }
+
+    .logo span {
+      color: #C8793D;
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: #C8793D;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 25px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #171717;
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #746D66;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 7px;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #D8C9B9;
+      border-radius: 6px;
+      font-size: 15px;
+      background: #FFFFFF;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #C8793D;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #C8793D;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #A95F2D;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 13px;
+      background: #FFF4E5;
+      border-left: 4px solid #C8793D;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    #registration-status {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    a {
+      color: #A95F2D;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #746D66;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="logo">
+      THEA BUSINESS<span>DESK</span>
+    </div>
+
+    <p class="eyebrow">CREATE YOUR BUSINESS ACCOUNT</p>
+
+    <h1>Register for Thea BusinessDesk</h1>
+
+    <p class="intro">
+      Complete your details to request access to
+      Thea BusinessDesk.
+    </p>
+
+    <form id="registration-form">
+
+      <label for="businessName">Business Name</label>
+      <input
+        type="text"
+        id="businessName"
+        name="businessName"
+        autocomplete="organization"
+        required
+      >
+
+      <label for="fullName">Full Name</label>
+      <input
+        type="text"
+        id="fullName"
+        name="fullName"
+        autocomplete="name"
+        required
+      >
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="businessType">Business Type</label>
+      <input
+        type="text"
+        id="businessType"
+        name="businessType"
+        placeholder="Enter your business type"
+        required
+      >
+
+      <label for="plan">Subscription Plan</label>
+      <select id="plan" name="plan" required>
+        <option value="">Choose a plan</option>
+        <option value="monthly">Monthly – R800</option>
+        <option value="annual">Annual – R9,600 for 12 months</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+      >
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        minlength="8"
+        autocomplete="new-password"
+        required
+      >
+
+      <button type="submit" id="submit-button">
+        Submit Registration
+      </button>
+
+      <p id="registration-status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="notice">
+      <strong>Important:</strong>
+      Account access is only granted after EFT payment
+      confirmation and manual approval by Thea BusinessDesk.
+    </div>
+
+    <div class="links">
+      Already registered?
+      <a href="signin.html">Sign In Here</a>
+      <br>
+      <a href="index.html">Return to Home Page</a>
+    </div>
+
+    <div class="footer">
+      © 2026 Thea BusinessDesk. All rights reserved.
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("registration-form");
+    const status = document.getElementById("registration-status");
+    const button = document.getElementById("submit-button");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        status.textContent = "Your passwords do not match.";
+        status.style.color = "#B00020";
+        return;
+      }
+
+      const registrationData = {
+        businessName: document.getElementById("businessName").value.trim(),
+        fullName: document.getElementById("fullName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        businessType: document.getElementById("businessType").value.trim(),
+        plan: document.getElementById("plan").value,
+        password: password
+      };
+
+      button.disabled = true;
+      status.textContent = "Submitting your registration...";
+      status.style.color = "#292521";
+
+      try {
+        const response = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(registrationData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Registration could not be completed.");
+        }
+
+        status.textContent =
+          result.message ||
+          "Registration submitted. Your account is subject to payment confirmation and manual approval.";
+
+        status.style.color = "#26733B";
+        form.reset();
+
+      } catch (error) {
+        status.textContent = error.message;
+        status.style.color = "#B00020";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
