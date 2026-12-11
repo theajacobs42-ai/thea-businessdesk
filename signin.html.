@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to Thea BusinessDesk.">
+  <meta name="theme-color" content="#171717">
+  <title>Sign In | Thea BusinessDesk</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F0E3D2;
+      color: #292521;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      padding: 35px 30px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+    }
+
+    .logo {
+      text-align: center;
+      font-size: 25px;
+      font-weight: bold;
+      color: #171717;
+    }
+
+    .logo span {
+      color: #C8793D;
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: #C8793D;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-top: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #171717;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      text-align: center;
+      color: #746D66;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 18px 0 7px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #D8C9B9;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #C8793D;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 6px;
+      background: #C8793D;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #A95F2D;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #signin-status {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 14px;
+      line-height: 2;
+    }
+
+    a {
+      color: #A95F2D;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 13px;
+      background: #FFF4E5;
+      border-left: 4px solid #C8793D;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #746D66;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="logo">
+      THEA BUSINESS<span>DESK</span>
+    </div>
+
+    <p class="eyebrow">WELCOME BACK</p>
+
+    <h1>Sign In</h1>
+
+    <p class="intro">
+      Sign in to access your Thea BusinessDesk account.
+    </p>
+
+    <form id="signin-form">
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        autocomplete="username"
+        placeholder="Enter your email address"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit" id="signin-button">
+        Sign In Securely
+      </button>
+
+      <p id="signin-status" aria-live="polite"></p>
+
+    </form>
+
+    <div class="notice">
+      Account access is subject to confirmed payment
+      and approval by Thea BusinessDesk.
+      Never share your password with anyone.
+    </div>
+
+    <div class="links">
+      Don't have an account?
+      <a href="register.html">Register Here</a>
+      <br>
+      <a href="index.html">Return to Home Page</a>
+    </div>
+
+    <div class="footer">
+      © 2026 Thea BusinessDesk. All rights reserved.
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("signin-form");
+    const status = document.getElementById("signin-status");
+    const button = document.getElementById("signin-button");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const loginData = {
+        email: document.getElementById("email").value.trim(),
+        password: document.getElementById("password").value
+      };
+
+      button.disabled = true;
+      status.textContent = "Checking your account...";
+      status.style.color = "#292521";
+
+      try {
+        const response = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify(loginData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Sign in failed. Please check your details.");
+        }
+
+        status.textContent = "Sign in successful. Opening your dashboard...";
+        status.style.color = "#26733B";
+
+        window.location.href =
+          result.redirect || "client-dashboard.html";
+
+      } catch (error) {
+        status.textContent = error.message;
+        status.style.color = "#B00020";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
